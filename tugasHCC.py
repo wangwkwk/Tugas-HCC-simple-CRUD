@@ -1,6 +1,6 @@
 import json
 
-data = [{
+dataBase = [{
     "nama":"Iwan",
     "hobi":"makan",
     "asal daerah":"Parepare",
@@ -10,6 +10,7 @@ data = [{
 
 changed = None
 deleted = None
+
 # create
 def create():
     while True:
@@ -20,23 +21,25 @@ def create():
         motto = input("Masukkan motto hidup : ")
 
         if(nama!="" and hobi!="" and asal!="" and TLahir!="" and motto!=""):
+           dataBase.append({
+            "nama": nama,
+            "hobi": hobi,
+            "asal": asal,
+            "tanggal lahir": TLahir,
+            "motto":motto
+        })
+           print("data berhasil dibuat ")
            break
         else:
-            print("Masukkan data yang dibutuhkan \n") 
-    data.append({
-        "nama": nama,
-        "hobi": hobi,
-        "asal": asal,
-        "tanggal lahir": TLahir,
-        "motto":motto
-    })
+            print("\n Harus mengisi semua data !! \n") 
+    
 
 # update
 def update(nama):
         global changed
         changed = False
 
-        for d in data:
+        for d in dataBase:
             if d["nama"] == nama: 
                 namaNew = input("Masukkan nama baru : ")
                 hobiNew = input("Masukkan hobi baru : ")
@@ -59,9 +62,9 @@ def update(nama):
 def delete(nama):
     global deleted
     deleted = False
-    for d in data:
+    for d in dataBase:
         d["nama"] == nama
-        data.remove(d)
+        dataBase.remove(d)
     deleted = True
 
 while True:
@@ -75,28 +78,27 @@ while True:
     elif(pilihan == "read" or pilihan == "2"):
         print("")
         # styling data
-        database = json.dumps(data,indent=5)
+        database = json.dumps(dataBase,indent=5)
         print(database,"\n")
     
     elif(pilihan =="update" or pilihan == "3"):
-            while True:
-                nama = input("Masukkan nama dari data yang ingin diubah : ")
-                for d in data:
-                    if d["nama"] != nama:
-                        print("Masukkan nama yang benar")
-                    else:
-                        update(nama)
-                if(changed == True):
+        while True:
+            nama = input("Masukkan nama dari data yang ingin diubah : ")
+            for d in dataBase:
+                if d["nama"] == nama:
+                    update(nama)
+                    
+            if(changed == True):
                     break
     
     elif(pilihan == "delete" or pilihan =="4"):
         while True:
             nama = input("Masukkan nama dari data yang ingin dihapus : ")
-            for d in data:
-                if d["nama"] != nama:
-                    print("Masukkan nama yang benar")
-                else:
+            for d in dataBase:
+                if d["nama"] == nama:
                     delete(nama)
+
+                        
             if deleted == True:
                 break
 
